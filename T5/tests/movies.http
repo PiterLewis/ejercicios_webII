@@ -1,0 +1,121 @@
+### ===========================================
+### Ejercicio T5 - BlockBuster API
+### ===========================================
+### Extensión: REST Client
+### Iniciar: npm run dev
+### ===========================================
+
+@baseUrl = http://localhost:3000/api
+@movieId = SUSTITUIR_POR_ID_VALIDO
+
+### ====================
+### 1. PELÍCULAS (CRUD)
+### ====================
+
+### GET - Listar todas las películas
+GET {{baseUrl}}/movies
+
+### GET - Listar películas filtrando por género (ej. comedy)
+GET {{baseUrl}}/movies?genre=comedy
+
+### GET - Listar películas con búsqueda por título (BONUS)
+GET {{baseUrl}}/movies?search=matrix
+
+### GET - Listar películas con paginación (BONUS)
+GET {{baseUrl}}/movies?page=1&limit=2
+
+### POST - Crear nueva película
+POST {{baseUrl}}/movies
+Content-Type: application/json
+
+{
+  "title": "Matrix",
+  "director": "Lana Wachowski, Lilly Wachowski",
+  "year": 1999,
+  "genre": "scifi",
+  "copies": 5
+}
+
+### POST - Crear otra película (para pruebas)
+POST {{baseUrl}}/movies
+Content-Type: application/json
+
+{
+  "title": "Superclásico de Comedia",
+  "director": "Director de Comedia",
+  "year": 2005,
+  "genre": "comedy",
+  "copies": 3
+}
+
+### GET - Obtener película por ID
+GET {{baseUrl}}/movies/{{movieId}}
+
+### PUT - Actualizar película
+PUT {{baseUrl}}/movies/{{movieId}}
+Content-Type: application/json
+
+{
+  "title": "The Matrix",
+  "director": "The Wachowskis",
+  "year": 1999,
+  "genre": "scifi",
+  "copies": 6
+}
+
+### DELETE - Eliminar película
+DELETE {{baseUrl}}/movies/{{movieId}}
+
+
+### ====================
+### 2. LÓGICA DE NEGOCIO
+### ====================
+
+### PATCH - Alquilar película
+PATCH {{baseUrl}}/movies/{{movieId}}/rent
+
+### PATCH - Devolver película
+PATCH {{baseUrl}}/movies/{{movieId}}/return
+
+
+### ====================
+### 3. ESTADÍSTICAS Y BONUS
+### ====================
+
+### GET - Top 5 más alquiladas
+GET {{baseUrl}}/movies/stats/top
+
+### GET - Películas disponibles (BONUS)
+GET {{baseUrl}}/movies/available
+
+### PATCH - Valorar película (BONUS)
+PATCH {{baseUrl}}/movies/{{movieId}}/rate
+Content-Type: application/json
+
+{
+  "rating": 9
+}
+
+
+### ====================
+### 4. CARÁTULAS (MULTER)
+### ====================
+
+### Las pruebas de subida de archivos con REST Client requieren seleccionar
+### un archivo local válido en la ruta que se indica después del '<'.
+### Asegúrate de crear o tener una imagen (ej. test-cover.jpg) en la misma
+### carpeta donde estás ejecutando las peticiones.
+
+### PATCH - Subir carátula a una película
+PATCH {{baseUrl}}/movies/{{movieId}}/cover
+Content-Type: multipart/form-data; boundary=boundary
+
+--boundary
+Content-Disposition: form-data; name="cover"; filename="cover.jpg"
+Content-Type: image/jpeg
+
+< ./test-cover.jpg
+--boundary--
+
+### GET - Obtener imagen de carátula
+GET {{baseUrl}}/movies/{{movieId}}/cover
